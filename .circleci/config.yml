@@ -1,0 +1,23 @@
+version: 2.1
+
+jobs:
+  deploy:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Octo Queue interdependent deploy report
+          command: |
+            export DEPLOY_BRANCH="${CIRCLE_BRANCH}"
+            export CI_PROVIDER=circleci
+            export TRIGGER_REPO=test-repo-circleci-a
+            bash scripts/oq-deploy-report.sh
+
+workflows:
+  deploy:
+    jobs:
+      - deploy:
+          filters:
+            branches:
+              only: /^preprod-.*/
